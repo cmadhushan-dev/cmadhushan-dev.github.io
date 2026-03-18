@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>K.C Madhushan — Flutter Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --bg:      #0A0F1A;
+      --card:    #131D2E;
+      --card2:   #172035;
+      --b2:      rgba(255,255,255,0.06);
+      --cyan:    #00C2FF;
+      --cyan2:   #38D9FF;
+      --teal:    #00E5C3;
+      --text:    #F0F6FF;
+      --text2:   #B8C9E0;
+      --muted:   #7A90A8;
+      --sans:    'Plus Jakarta Sans', sans-serif;
+      --mono:    'Fira Code', monospace;
+    }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--text); font-family:var(--sans); overflow-x:hidden; line-height:1.6; }
+
+    body::before {
+      content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+      background-image:
+        linear-gradient(rgba(0,194,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,194,255,0.03) 1px, transparent 1px);
+      background-size:60px 60px;
+    }
+    .blob { position:fixed; border-radius:50%; filter:blur(90px); pointer-events:none; z-index:0; }
+    .blob-1 { width:500px; height:500px; background:rgba(0,194,255,0.06); top:-120px; right:-120px; }
+    .blob-2 { width:400px; height:400px; background:rgba(0,229,195,0.04); bottom:80px; left:-120px; }
+
+    /* NAV */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:200;
+      display:flex; justify-content:space-between; align-items:center;
+      padding:1.2rem 6vw;
+      background:rgba(10,15,26,0.85); backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--b2);
+    }
+    .nav-logo { font-family:var(--mono); font-size:0.88rem; color:var(--cyan); }
+    .nav-links { display:flex; gap:2rem; list-style:none; }
+    .nav-links a {
+      font-size:0.85rem; font-weight:500; color:var(--text2);
+      text-decoration:none; transition:color 0.2s; position:relative;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; bottom:-4px; left:0; right:0;
+      height:1px; background:var(--cyan); transform:scaleX(0); transition:transform 0.2s;
+    }
+    .nav-links a:hover { color:var(--cyan); }
+    .nav-links a:hover::after { transform:scaleX(1); }
+
+    /* HERO */
+    #hero {
+      position:relative; z-index:1;
+      min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+      padding:8rem 6vw 5rem; max-width:1200px; margin:0 auto;
+    }
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      padding:0.4rem 1rem; border-radius:100px;
+      background:rgba(0,194,255,0.08); border:1px solid rgba(0,194,255,0.22);
+      font-family:var(--mono); font-size:0.73rem; color:var(--cyan);
+      margin-bottom:2rem; width:fit-content;
+      opacity:0; animation:fadeUp 0.5s ease 0.1s forwards;
+    }
+    .dot { width:7px; height:7px; border-radius:50%; background:var(--teal); box-shadow:0 0 6px var(--teal); animation:pulse 2s infinite; }
+
+    .hero-name {
+      font-size:clamp(3.2rem, 9vw, 7rem); font-weight:800;
+      line-height:1.0; letter-spacing:-0.03em; margin-bottom:1.2rem;
+      opacity:0; animation:fadeUp 0.5s ease 0.25s forwards;
+    }
+    .hero-name .hl {
+      background:linear-gradient(135deg, var(--cyan), var(--teal));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+
+    .hero-sub {
+      font-size:clamp(1rem, 2.2vw, 1.2rem); color:var(--text2);
+      font-weight:500; margin-bottom:0.9rem; min-height:1.8rem;
+      opacity:0; animation:fadeUp 0.5s ease 0.4s forwards;
+    }
+
+    .hero-desc {
+      font-size:0.98rem; color:var(--muted); max-width:530px;
+      line-height:1.85; margin-bottom:2.5rem;
+      opacity:0; animation:fadeUp 0.5s ease 0.5s forwards;
+    }
+    .hero-desc strong { color:var(--text2); font-weight:600; }
+
+    .hero-actions {
+      display:flex; gap:1rem; flex-wrap:wrap;
+      opacity:0; animation:fadeUp 0.5s ease 0.6s forwards;
+    }
+    .btn-primary {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      padding:0.82rem 1.9rem;
+      background:linear-gradient(135deg, var(--cyan), var(--teal));
+      color:#0A0F1A; font-weight:700; font-size:0.88rem;
+      border-radius:8px; text-decoration:none;
+      box-shadow:0 8px 28px rgba(0,194,255,0.22);
+      transition:opacity 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { opacity:0.88; transform:translateY(-2px); }
+    .btn-outline {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      padding:0.82rem 1.9rem;
+      border:1px solid rgba(0,194,255,0.32); color:var(--cyan);
+      font-weight:600; font-size:0.88rem; border-radius:8px;
+      text-decoration:none; background:transparent;
+      transition:background 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { background:rgba(0,194,255,0.07); transform:translateY(-2px); }
+
+    /* subtle currently-learning strip */
+    .learning-strip {
+      margin-top:3.5rem; padding-top:2rem; border-top:1px solid var(--b2);
+      opacity:0; animation:fadeUp 0.5s ease 0.75s forwards;
+    }
+    .learning-label {
+      font-family:var(--mono); font-size:0.7rem; color:var(--muted);
+      letter-spacing:0.12em; text-transform:uppercase; margin-bottom:0.8rem;
+    }
+    .learning-tags { display:flex; gap:0.5rem; flex-wrap:wrap; }
+    .ltag {
+      font-family:var(--mono); font-size:0.75rem;
+      padding:0.28rem 0.75rem; border-radius:6px;
+      border:1px solid var(--b2); color:var(--text2);
+      background:rgba(255,255,255,0.03);
+    }
+    .ltag.active { border-color:rgba(0,194,255,0.28); color:var(--cyan2); background:rgba(0,194,255,0.07); }
+
+    /* SHARED */
+    .sw { position:relative; z-index:1; padding:6rem 6vw; max-width:1200px; margin:0 auto; }
+    .eyebrow { font-family:var(--mono); font-size:0.72rem; color:var(--teal); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.5rem; }
+    .heading { font-size:clamp(1.9rem, 4vw, 2.6rem); font-weight:800; letter-spacing:-0.02em; margin-bottom:0.7rem; }
+    .sub { font-size:0.97rem; color:var(--text2); max-width:500px; line-height:1.75; margin-bottom:3rem; }
+    .divider { height:1px; background:var(--b2); position:relative; z-index:1; margin:0 6vw; }
+
+    /* ABOUT */
+    .about-grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:4rem; align-items:start; }
+    .about-body p { font-size:0.97rem; color:var(--text2); line-height:1.9; margin-bottom:1rem; }
+    .about-body p strong { color:var(--text); font-weight:700; }
+    .about-body p .ac { color:var(--cyan); font-weight:600; }
+    .info-cards { display:flex; flex-direction:column; gap:0.75rem; }
+    .ic {
+      display:flex; align-items:center; gap:0.9rem;
+      padding:0.9rem 1.2rem; background:var(--card);
+      border:1px solid var(--b2); border-radius:12px;
+      transition:border-color 0.2s, background 0.2s;
+    }
+    .ic:hover { border-color:rgba(0,194,255,0.28); background:var(--card2); }
+    .ic-icon {
+      width:36px; height:36px; border-radius:9px;
+      background:rgba(0,194,255,0.08); border:1px solid rgba(0,194,255,0.14);
+      display:flex; align-items:center; justify-content:center; font-size:0.95rem; flex-shrink:0;
+    }
+    .ic-lbl { font-size:0.68rem; color:var(--muted); font-weight:500; margin-bottom:0.1rem; }
+    .ic-val { font-size:0.87rem; color:var(--text); font-weight:600; }
+
+    /* PROJECTS — subtle list style, not big cards */
+    .projects-list { display:flex; flex-direction:column; gap:1px; border:1px solid var(--b2); border-radius:14px; overflow:hidden; }
+    .proj-row {
+      display:grid; grid-template-columns:auto 1fr auto;
+      align-items:center; gap:1.5rem;
+      padding:1.4rem 1.8rem; background:var(--card);
+      border-bottom:1px solid var(--b2);
+      transition:background 0.2s;
+      text-decoration:none; color:inherit;
+    }
+    .proj-row:last-child { border-bottom:none; }
+    .proj-row:hover { background:var(--card2); }
+    .proj-num {
+      font-family:var(--mono); font-size:0.72rem;
+      color:var(--muted); width:24px; text-align:center;
+    }
+    .proj-info { display:flex; flex-direction:column; gap:0.25rem; }
+    .proj-name { font-size:0.97rem; font-weight:700; color:var(--text); }
+    .proj-desc { font-size:0.82rem; color:var(--muted); line-height:1.5; }
+    .proj-meta { display:flex; align-items:center; gap:0.7rem; flex-shrink:0; }
+    .proj-tag {
+      font-family:var(--mono); font-size:0.68rem;
+      padding:0.22rem 0.6rem; border-radius:5px;
+      background:rgba(0,194,255,0.07); border:1px solid rgba(0,194,255,0.14);
+      color:var(--cyan2); white-space:nowrap;
+    }
+    .proj-tag.php { background:rgba(120,100,200,0.1); border-color:rgba(120,100,200,0.25); color:#b0a0f0; }
+    .proj-arrow { color:var(--muted); transition:color 0.2s, transform 0.2s; }
+    .proj-row:hover .proj-arrow { color:var(--cyan); transform:translate(3px,-3px); }
+
+    .github-note {
+      margin-top:1.2rem; text-align:center;
+      font-size:0.82rem; color:var(--muted);
+    }
+    .github-note a { color:var(--cyan); text-decoration:none; font-weight:600; }
+    .github-note a:hover { text-decoration:underline; }
+
+    /* SKILLS — compact, not flashy */
+    .skills-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }
+    .sk-group {
+      background:var(--card); border:1px solid var(--b2);
+      border-radius:12px; padding:1.4rem;
+      transition:border-color 0.2s, transform 0.2s;
+    }
+    .sk-group:hover { border-color:rgba(0,194,255,0.25); transform:translateY(-2px); }
+    .sk-title {
+      display:flex; align-items:center; gap:0.5rem;
+      font-size:0.78rem; font-weight:700; color:var(--text2);
+      margin-bottom:1rem; letter-spacing:0.03em;
+    }
+    .sk-title span { font-size:0.95rem; }
+    .sk-pills { display:flex; flex-wrap:wrap; gap:0.4rem; }
+    .pill {
+      font-size:0.76rem; font-weight:500;
+      padding:0.28rem 0.72rem; border-radius:100px;
+      background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07);
+      color:var(--text2); transition:all 0.2s;
+    }
+    .pill:hover { background:rgba(0,194,255,0.08); border-color:rgba(0,194,255,0.25); color:var(--cyan2); }
+    .pill.p { background:rgba(0,194,255,0.09); border-color:rgba(0,194,255,0.28); color:var(--cyan2); }
+
+    /* FOOTER */
+    footer {
+      position:relative; z-index:1;
+      padding:2.2rem 6vw; border-top:1px solid var(--b2);
+      display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;
+    }
+    .fl { font-size:0.82rem; color:var(--muted); }
+    .fl strong { color:var(--text); }
+    .flinks { display:flex; gap:1.4rem; }
+    .flinks a { font-size:0.8rem; color:var(--text2); text-decoration:none; transition:color 0.2s; }
+    .flinks a:hover { color:var(--cyan); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 4px var(--teal)} 50%{box-shadow:0 0 14px var(--teal)} }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+    .d1{transition-delay:0.1s} .d2{transition-delay:0.2s} .d3{transition-delay:0.3s}
+
+    @media(max-width:900px){
+      .about-grid{grid-template-columns:1fr;gap:2.5rem}
+      .skills-grid{grid-template-columns:1fr 1fr}
+      .proj-row{grid-template-columns:auto 1fr}
+      .proj-meta{display:none}
+    }
+    @media(max-width:600px){
+      .skills-grid{grid-template-columns:1fr}
+      .nav-links{display:none}
+      footer{flex-direction:column;text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">madhushan.dev</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge"><span class="dot"></span> Open to opportunities · Sri Lanka 🇱🇰</div>
+
+  <h1 class="hero-name">K.C<br/><span class="hl">Madhushan</span></h1>
+
+  <p class="hero-sub" id="typed"></p>
+
+  <p class="hero-desc">
+    Aspiring Flutter developer building cross-platform mobile apps with clean UI.
+    I enjoy turning ideas into real applications — <strong>one project at a time</strong>.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#projects" class="btn-primary">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+      See My Work
+    </a>
+    <a href="mailto:chamodyamadhushan7@gmail.com" class="btn-outline">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Contact Me
+    </a>
+  </div>
+
+  <!-- Subtle "currently learning" strip — no fake numbers -->
+  <div class="learning-strip">
+    <div class="learning-label">Currently focused on</div>
+    <div class="learning-tags">
+      <span class="ltag active">Flutter</span>
+      <span class="ltag active">Dart</span>
+      <span class="ltag active">Firebase</span>
+      <span class="ltag active">Provider</span>
+      <span class="ltag">React</span>
+      <span class="ltag">PHP</span>
+      <span class="ltag">MySQL</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<div class="sw" id="about">
+  <div class="eyebrow reveal">Who I am</div>
+  <h2 class="heading reveal">About Me</h2>
+  <p class="sub reveal">A little background on who I am and what drives me.</p>
+
+  <div class="about-grid">
+    <div class="about-body reveal">
+      <p>
+        Hey! I'm <strong>K.C Madhushan</strong>, an aspiring Flutter developer from
+        <span class="ac">Sri Lanka 🇱🇰</span>. I'm passionate about building mobile applications that feel smooth,
+        look clean, and actually solve problems.
+      </p>
+      <p>
+        My primary focus right now is <strong>Flutter &amp; Dart</strong> — I've built several
+        Flutter projects and I'm continuously improving with <strong>Firebase</strong> and
+        <strong>Provider</strong> state management.
+      </p>
+      <p>
+        Outside of mobile, I have a solid foundation in web development through
+        <strong>PHP, MySQL, HTML, CSS, JavaScript</strong> and I've been exploring
+        <strong>React</strong> as well.
+      </p>
+      <p>
+        I'm at the stage where I'm actively building, learning from every project,
+        and working towards becoming a <strong>professional software engineer</strong>.
+      </p>
+    </div>
+
+    <div class="info-cards">
+
+      <div class="ic reveal d1">
+        <div class="ic-icon">📍</div>
+        <div><div class="ic-lbl">Location</div><div class="ic-val">Sri Lanka 🇱🇰</div></div>
+      </div>
+      <div class="ic reveal d2">
+        <div class="ic-icon">💼</div>
+        <div><div class="ic-lbl">Status</div><div class="ic-val">Aspiring Flutter Developer</div></div>
+      </div>
+      <div class="ic reveal d2">
+        <div class="ic-icon">🎯</div>
+        <div><div class="ic-lbl">Primary Focus</div><div class="ic-val">Flutter · Mobile Apps</div></div>
+      </div>
+      <div class="ic reveal d3">
+        <div class="ic-icon">✉️</div>
+        <div><div class="ic-lbl">Email</div><div class="ic-val" style="font-size:0.8rem;">chamodyamadhushan7@gmail.com</div></div>
+      </div>
+      <div class="ic reveal d3">
+        <div class="ic-icon">🐙</div>
+        <div><div class="ic-lbl">GitHub</div><div class="ic-val">cmadhushan-dev</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<div class="sw" id="projects">
+  <div class="eyebrow reveal">What I've built</div>
+  <h2 class="heading reveal">Projects</h2>
+  <p class="sub reveal">A selection of projects I've worked on — Flutter-first, with some web work too.</p>
+
+  <!-- Subtle list layout — not giant flashy cards -->
+  <div class="projects-list reveal">
+
+    <a class="proj-row" href="https://www.linkedin.com/posts/chamodya-madhushan-946a42280_this-is-my-very-first-mobile-application-ugcPost-7404093475874664448-wp2g" target="_blank">
+      <div class="proj-num">01</div>
+      <div class="proj-info">
+        <div class="proj-name">Flutter CRUD App</div>
+        <div class="proj-desc">My first mobile app — full Create, Read, Update, Delete with Firebase real-time database and Provider state management.</div>
+      </div>
+      <div class="proj-meta">
+        <span class="proj-tag">Flutter</span>
+        <span class="proj-tag">Firebase</span>
+        <svg class="proj-arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+      </div>
+    </a>
+
+    <a class="proj-row" href="https://github.com/cmadhushan-dev" target="_blank">
+      <div class="proj-num">02</div>
+      <div class="proj-info">
+        <div class="proj-name">Payroll Management System</div>
+        <div class="proj-desc">A web-based payroll system handling employee records, salary calculations and payslip generation.</div>
+      </div>
+      <div class="proj-meta">
+        <span class="proj-tag php">PHP</span>
+        <span class="proj-tag php">MySQL</span>
+        <svg class="proj-arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+      </div>
+    </a>
+
+    <a class="proj-row" href="https://github.com/cmadhushan-dev" target="_blank">
+      <div class="proj-num">03</div>
+      <div class="proj-info">
+        <div class="proj-name">More Flutter Projects</div>
+        <div class="proj-desc">Several Flutter apps built while learning — UI practice, state management experiments and small utilities.</div>
+      </div>
+      <div class="proj-meta">
+        <span class="proj-tag">Flutter</span>
+        <span class="proj-tag">Dart</span>
+        <svg class="proj-arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+      </div>
+    </a>
+
+  </div>
+
+  <p class="github-note reveal" style="margin-top:1.2rem;">
+    More on <a href="https://github.com/cmadhushan-dev" target="_blank">GitHub →</a>
+  </p>
+</div>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<div class="sw" id="skills">
+  <div class="eyebrow reveal">What I work with</div>
+  <h2 class="heading reveal">Tech Stack</h2>
+  <p class="sub reveal">Technologies I use — Flutter is my main focus, everything else supports it.</p>
+
+  <div class="skills-grid">
+    <div class="sk-group reveal">
+      <div class="sk-title"><span>📱</span> Mobile · Main Focus</div>
+      <div class="sk-pills">
+        <span class="pill p">Flutter</span>
+        <span class="pill p">Dart</span>
+        <span class="pill p">Firebase</span>
+        <span class="pill p">Provider</span>
+      </div>
+    </div>
+    <div class="sk-group reveal d1">
+      <div class="sk-title"><span>🌐</span> Web</div>
+      <div class="sk-pills">
+        <span class="pill">HTML</span>
+        <span class="pill">CSS</span>
+        <span class="pill">JavaScript</span>
+        <span class="pill">React</span>
+        <span class="pill">PHP</span>
+        <span class="pill">MySQL</span>
+      </div>
+    </div>
+    <div class="sk-group reveal d2">
+      <div class="sk-title"><span>🛠️</span> Tools</div>
+      <div class="sk-pills">
+        <span class="pill">Git</span>
+        <span class="pill">GitHub</span>
+        <span class="pill">VS Code</span>
+        <span class="pill">Android Studio</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fl">Built by <strong>K.C Madhushan</strong> · © 2026</div>
+  <div class="flinks">
+    <a href="mailto:chamodyamadhushan7@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/chamodya-madhushan-946a42280" target="_blank">LinkedIn</a>
+    <a href="https://github.com/cmadhushan-dev" target="_blank">GitHub</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Typing animation
+  const el = document.getElementById('typed');
+  const phrases = [
+    "Aspiring Flutter Developer 📱",
+    "Building Mobile Apps with Flutter 💙",
+    "Open to Work · Sri Lanka 🇱🇰"
+  ];
+  let pi=0, ci=0, del=false;
+  function type(){
+    const cur = phrases[pi];
+    el.textContent = cur.substring(0, del ? --ci : ++ci);
+    if(!del && ci === cur.length){ del=true; setTimeout(type, 2000); return; }
+    if(del && ci === 0){ del=false; pi=(pi+1)%phrases.length; }
+    setTimeout(type, del ? 28 : 52);
+  }
+  setTimeout(type, 900);
+</script>
+
+</body>
+</html>
